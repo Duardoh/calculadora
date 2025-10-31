@@ -24,6 +24,68 @@ void main() {
 }
 
 
+/*
+PRIMEIRO EXERCICIO
+  print("Digite o número de horas trabalhadas:");
+  double horasTrabalhadas = double.parse(stdin.readLineSync()!);
+  double valorPorHora = 50;
+  double salarioBruto = horasTrabalhadas * valorPorHora;
+  double salarioLiquido = salarioBruto * 0.95;
+  print("O salário liquido é de R\$ $salarioLiquido");
+*/
+
+/*
+SEGUNDO EXERCICIO
+double saldo = 1000.0; // Saldo inicial em reais
+
+void main() {
+  print('Boas-vindas ao seu banco digital!');
+  print('Seu saldo atual é de: R\$${saldo.toStringAsFixed(2)}');
+
+  print('Digite o valor do Pix que deseja realizar:');
+  double valorPix = double.parse(stdin.readLineSync()!);
+
+  saldo -= valorPix;
+
+  print('Pix realizado com sucesso!');
+  print('Seu saldo atual é de: R\$${saldo.toStringAsFixed(2)}');
+
+}
+*/
+
+/*
+TERCEIRO EXERCICIO
+import 'dart:io';
+
+void main() {
+  int pontosIniciais = 100;
+  int pontosRetirados;
+
+  print("Você tem $pontosIniciais pontos.");
+  print("Quantos pontos você gostaria de resgatar?");
+  pontosRetirados = int.parse(stdin.readLineSync()!);
+  
+  int pontosRestantes = pontosIniciais - pontosRetirados;
+
+  print("Você resgatou $pontosRetirados pontos. Pontos restantes: $pontosRestantes.");
+}
+*/
+
+/*
+QUARTO EXERCICIO
+void main() {
+  print("Digite o valor da sua compra no mercado No Precinho para saber quando cupons você receberá.");
+  double valorCompra = double.parse(stdin.readLineSync()!);
+  int cuponsRecebidos;
+
+  cuponsRecebidos = valorCompra ~/ 50; //faz uma divisão inteira e descarta os decimais
+  print("Você receberá $cuponsRecebidos cupons.");
+
+}
+*/
+
+
+
 // // Variáveis primitivas
 // int numeroInteiro = 10;
 // double numeroDecimal = 3.14;
