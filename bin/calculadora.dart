@@ -3,6 +3,8 @@ import 'dart:io';
 void main() {
   double numeroUm = double.parse(stdin.readLineSync()!); //a exclamação (!) garante que os valores não vão vir nulos
   double numeroDois = double.parse(stdin.readLineSync()!);
+  String operacaoUsuario = stdin.readLineSync()!;
+
 
   void soma() {
     print(numeroUm + numeroDois);
@@ -17,10 +19,17 @@ void main() {
     print(numeroUm * numeroDois);
   }
 
-  soma();
-  subtracao();
-  divisao();
-  multiplicacao();
+  if (operacaoUsuario == "+") {
+    soma();
+  } else if (operacaoUsuario == "-") {
+    subtracao();
+  } else if (operacaoUsuario == "/") {
+    divisao();
+  } else if (operacaoUsuario == "*") {
+    multiplicacao();
+  } else {
+    print("Operação inválida");
+  }
 }
 
 
