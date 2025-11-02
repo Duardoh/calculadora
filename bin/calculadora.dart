@@ -19,16 +19,32 @@ void main() {
     print(numeroUm * numeroDois);
   }
 
-  if (operacaoUsuario == "+") {
-    soma();
-  } else if (operacaoUsuario == "-") {
-    subtracao();
-  } else if (operacaoUsuario == "/") {
-    divisao();
-  } else if (operacaoUsuario == "*") {
-    multiplicacao();
-  } else {
-    print("Operação inválida");
+  // //Tem mais Performance porém menos Legibilidade
+  // if (operacaoUsuario == "+") {
+  //   soma();
+  // } else if (operacaoUsuario == "-") {
+  //   subtracao();
+  // } else if (operacaoUsuario == "/") {
+  //   divisao();
+  // } else if (operacaoUsuario == "*") {
+  //   multiplicacao();
+  // } else {
+  //   print("Operação inválida");
+  // }
+
+  //Quanto mais condições, ele consegue performar mais rápido e ainda tem a legibilidade
+  switch (operacaoUsuario) {
+    case "+":
+      soma();
+    case "-":
+      subtracao();
+    case "/":
+      divisao();
+    case "*":
+      multiplicacao();
+    default:
+      print("Operação inválida");
+    break;
   }
 }
 
