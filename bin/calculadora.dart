@@ -1,9 +1,9 @@
 import 'dart:io';
 
 void main() {
-  double numeroUm = double.parse(stdin.readLineSync()!); //a exclamação (!) garante que os valores não vão vir nulos
-  double numeroDois = double.parse(stdin.readLineSync()!);
-  String operacaoUsuario = stdin.readLineSync()!;
+  double numeroUm = 0;
+  double numeroDois = 0;
+  String operacaoUsuario = "";
 
 
   void soma() {
@@ -31,6 +31,27 @@ void main() {
   // } else {
   //   print("Operação inválida");
   // }
+
+  //STRING? = é uma string que pode vir nula
+  String? entrada = stdin.readLineSync(); //a exclamação (!) garante que os valores não vão vir nulos
+  if (entrada != null) {
+    if (entrada != "") {
+    numeroUm = double.parse(entrada);
+    }
+  }
+
+  entrada = stdin.readLineSync();
+  if (entrada != null) {
+    if (entrada != "") {
+    numeroDois = double.parse(entrada);
+    }
+  }
+
+  entrada = stdin.readLineSync();
+ if (entrada != null) {
+    operacaoUsuario = entrada;
+ }
+
 
   //Quanto mais condições, ele consegue performar mais rápido e ainda tem a legibilidade
   switch (operacaoUsuario) {
