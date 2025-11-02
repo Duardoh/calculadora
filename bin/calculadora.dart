@@ -5,7 +5,6 @@ void main() {
   double numeroDois = 0;
   String operacaoUsuario = "";
 
-
   void soma() {
     print(numeroUm + numeroDois);
   }
@@ -17,6 +16,23 @@ void main() {
   }
   void multiplicacao() {
     print(numeroUm * numeroDois);
+  }
+
+  void calcular() {
+    //Quanto mais condições, ele consegue performar mais rápido e ainda tem a legibilidade
+    switch (operacaoUsuario) {
+      case "+":
+        soma();
+      case "-":
+        subtracao();
+      case "/":
+        divisao();
+      case "*":
+        multiplicacao();
+      default:
+        print("Operação inválida");
+      break;
+    }
   }
 
   // //Tem mais Performance porém menos Legibilidade
@@ -32,14 +48,24 @@ void main() {
   //   print("Operação inválida");
   // }
 
+
+  print("Digite o primeiro número:");
   //STRING? = é uma string que pode vir nula
-  String? entrada = stdin.readLineSync(); //a exclamação (!) garante que os valores não vão vir nulos
-  if (entrada != null) {
+  //stdin.readLineSync()!; a exclamação (!) garante que os valores não vão vir nulos, como já tem a validação de null, não é necessário
+  String? entrada = stdin.readLineSync(); 
+  if (entrada != null) {    //OU if (valor.isNotEmpty)
     if (entrada != "") {
     numeroUm = double.parse(entrada);
     }
   }
 
+  print("Digite a operação:");
+  entrada = stdin.readLineSync();
+  if (entrada != null) {
+    operacaoUsuario = entrada;
+  }
+
+  print("Digite o segundo número:");
   entrada = stdin.readLineSync();
   if (entrada != null) {
     if (entrada != "") {
@@ -47,26 +73,8 @@ void main() {
     }
   }
 
-  entrada = stdin.readLineSync();
- if (entrada != null) {
-    operacaoUsuario = entrada;
- }
-
-
-  //Quanto mais condições, ele consegue performar mais rápido e ainda tem a legibilidade
-  switch (operacaoUsuario) {
-    case "+":
-      soma();
-    case "-":
-      subtracao();
-    case "/":
-      divisao();
-    case "*":
-      multiplicacao();
-    default:
-      print("Operação inválida");
-    break;
-  }
+  print("O resultado é:");
+  calcular();
 }
 
 
