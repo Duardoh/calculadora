@@ -4,6 +4,9 @@ void main() {
   double numeroUm = 0;
   double numeroDois = 0;
   String operacaoUsuario = "";
+  String? entrada = "";
+  //Declaração de uma lista
+  List<String> operacoes = <String>["+", "-", "*", "/"];
 
   void soma() {
     print(numeroUm + numeroDois);
@@ -29,9 +32,22 @@ void main() {
         divisao();
       case "*":
         multiplicacao();
-      default:
-        print("Operação inválida");
+      //default:
+        //print("Operação inválida");
       break;
+    }
+  }
+
+  void getOperacao () {
+    print("Digite uma operação ${operacoes.toString()}");
+    entrada = stdin.readLineSync();
+    if (entrada != null) {
+      if (operacoes.contains(entrada)) {
+        operacaoUsuario = entrada!;
+      } else {
+        print("Operação inválida");
+        getOperacao(); //Recursão, usando a função dentro da função
+      }
     }
   }
 
@@ -52,24 +68,20 @@ void main() {
   print("Digite o primeiro número:");
   //STRING? = é uma string que pode vir nula
   //stdin.readLineSync()!; a exclamação (!) garante que os valores não vão vir nulos, como já tem a validação de null, não é necessário
-  String? entrada = stdin.readLineSync(); 
+  entrada = stdin.readLineSync(); 
   if (entrada != null) {    //OU if (valor.isNotEmpty)
     if (entrada != "") {
-    numeroUm = double.parse(entrada);
+    numeroUm = double.parse(entrada!);
     }
   }
 
-  print("Digite a operação:");
-  entrada = stdin.readLineSync();
-  if (entrada != null) {
-    operacaoUsuario = entrada;
-  }
+  getOperacao();
 
   print("Digite o segundo número:");
   entrada = stdin.readLineSync();
   if (entrada != null) {
     if (entrada != "") {
-    numeroDois = double.parse(entrada);
+    numeroDois = double.parse(entrada!);
     }
   }
 
